@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云瞳识药 - 登录</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            color: #3498db;
+        }
+
+        .auth-logo i {
+            font-size: 40px;
+            margin-right: 15px;
+        }
+
+        .auth-logo h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .auth-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .auth-form .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .auth-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-form input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .auth-switch {
+            color: #7f8c8d;
+            margin-top: 20px;
+        }
+
+        .auth-switch a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-features {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .feature-item i {
+            color: #2ecc71;
+            margin-right: 10px;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #e74c3c;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <i class="fas fa-pills"></i>
+                <h1>云瞳识药</h1>
+            </div>
+            
+            <div class="auth-title">欢迎回来</div>
+            
+            <div class="error-message" id="error-message"></div>
+            
+            <form class="auth-form" id="login-form">
+                <div class="input-group">
+                    <label for="username"><i class="fas fa-user"></i> 用户名</label>
+                    <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password"><i class="fas fa-lock"></i> 密码</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-sign-in-alt"></i> 登录
+                </button>
+            </form>
+            
+            <div class="auth-switch">
+                还没有账号？ <a href="register.html">立即注册</a>
+            </div>
+            
+            <div class="auth-features">
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i> 安全可靠的药品管理
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-robot"></i> AI智能用药建议
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bell"></i> 智能用药提醒
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i> 全家健康管理
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的用户数据存储（实际项目中应该使用后端数据库）
+        const users = JSON.parse(localStorage.getItem('cloudEyeUsers')) || [
+            {
+                username: '王子豪',
+                password: '123456',
+                email: 'wangzihao@example.com'
+            }
+        ];
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+            
+            // 验证用户
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                // 保存登录状态
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // 显示成功消息
+                errorMessage.style.display = 'block';
+                errorMessage.style.background = '#e8f5e9';
+                errorMessage.style.color = '#27ae60';
+                errorMessage.innerHTML = '<i class="fas fa-check-circle"></i> 登录成功，正在跳转...';
+                
+                // 跳转到主页面
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            } else {
+                // 显示错误消息
+                errorMessage.style.display = 'block';
+                errorMessage.style.background = '#ffebee';
+                errorMessage.style.color = '#e74c3c';
+                errorMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> 用户名或密码错误';
+            }
+        });
+
+        // 检查是否已经登录
+        window.addEventListener('load', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

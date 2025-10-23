@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云瞳识药 - 家庭药品智能管理</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-pills"></i>
+                        <h1>云瞳识药</h1>
+                    </div>
+                    <div class="user-info">
+                        <img src="image/mowan1.jpg" alt="用户头像">
+                        <span id="user-name">用户</span>
+                        <button id="logout-btn" style="margin-left: 15px; background: none; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-sign-out-alt"></i> 退出
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="main-layout">
+                <!-- 侧边栏 -->
+                <aside class="sidebar">
+                    <nav class="nav-menu">
+                        <ul>
+                            <li class="nav-item active" data-module="dashboard">
+                                <i class="fas fa-home"></i>
+                                <span>仪表盘</span>
+                            </li>
+                            <li class="nav-item" data-module="medications">
+                                <i class="fas fa-capsules"></i>
+                                <span>药品管理</span>
+                            </li>
+                            <li class="nav-item" data-module="advisor">
+                                <i class="fas fa-user-md"></i>
+                                <span>智能用药顾问</span>
+                            </li>
+                            <li class="nav-item" data-module="reminders">
+                                <i class="fas fa-bell"></i>
+                                <span>用药提醒</span>
+                            </li>
+                            <li class="nav-item" data-module="family">
+                                <i class="fas fa-users"></i>
+                                <span>家庭成员</span>
+                            </li>
+                            <li class="nav-item" data-module="health-records">
+                                <i class="fas fa-file-medical"></i>
+                                <span>健康档案</span>
+                            </li>
+                            <li class="nav-item" data-module="quick-add">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>快速添加药品</span>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- 主内容区域 -->
+                <main class="main-content-area">
+                    <!-- 仪表盘模块 -->
+                    <div class="module active" id="dashboard-module">
+                        <div class="dashboard">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">家庭药箱</div>
+                                    <div class="card-icon bg-primary">
+                                        <i class="fas fa-medkit"></i>
+                                    </div>
+                                </div>
+                                <div class="stats" id="total-medications">0</div>
+                                <div class="stats-desc">药品总数</div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">临期药品</div>
+                                    <div class="card-icon bg-warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                </div>
+                                <div class="stats" id="expiring-medications">0</div>
+                                <div class="stats-desc">30天内过期</div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">今日用药</div>
+                                    <div class="card-icon bg-secondary">
+                                        <i class="fas fa-bell"></i>
+                                    </div>
+                                </div>
+                                <div class="stats" id="today-reminders">0</div>
+                                <div class="stats-desc">待提醒事项</div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">健康档案</div>
+                                    <div class="card-icon bg-danger">
+                                        <i class="fas fa-heartbeat"></i>
+                                    </div>
+                                </div>
+                                <div class="stats" id="family-members-count">0</div>
+                                <div class="stats-desc">家庭成员</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 今日提醒卡片 -->
+                        <div class="section" style="margin-top: 20px;">
+                            <div class="section-title">
+                                <i class="fas fa-bell"></i>
+                                今日用药提醒
+                            </div>
+                            <div id="today-reminders-list"></div>
+                        </div>
+                        
+                        <!-- 健康趋势卡片 -->
+                        <div class="section" style="margin-top: 20px;">
+                            <div class="section-title">
+                                <i class="fas fa-chart-line"></i>
+                                健康趋势
+                            </div>
+                            <div class="health-trends">
+                                <div class="trend-item">
+                                    <div class="trend-label">本月用药次数</div>
+                                    <div class="trend-value">24次</div>
+                                    <div class="trend-change positive">↓ 较上月减少15%</div>
+                                </div>
+                                <div class="trend-item">
+                                    <div class="trend-label">健康评分</div>
+                                    <div class="trend-value">86分</div>
+                                    <div class="trend-change positive">↑ 较上月提高5%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 药品管理模块 -->
+                    <div class="module" id="medications-module">
+                        <div class="section">
+                            <div class="section-title">
+                                <i class="fas fa-capsules"></i>
+                                药品管理
+                            </div>
+                            
+                            <div class="tabs">
+                                <div class="tab active" data-tab="all">全部药品</div>
+                                <div class="tab" data-tab="expiring">临期药品</div>
+                                <div class="tab" data-tab="expired">过期药品</div>
+                                <div class="tab" data-tab="favorites">常用药品</div>
+                            </div>
+                            
+                            <div class="tab-content active" id="all-medications-tab">
+                                <ul class="medication-list" id="all-medications-list"></ul>
+                                <button class="btn btn-block" id="add-medication-btn">
+                                    <i class="fas fa-plus"></i> 添加新药品
+                                </button>
+                            </div>
+                            
+                            <div class="tab-content" id="expiring-medications-tab">
+                                <ul class="medication-list" id="expiring-medications-list"></ul>
+                            </div>
+                            
+                            <div class="tab-content" id="expired-medications-tab">
+                                <ul class="medication-list" id="expired-medications-list"></ul>
+                                <button class="btn btn-danger btn-block" id="clear-expired-btn">
+                                    <i class="fas fa-trash"></i> 清理过期药品
+                                </button>
+                            </div>
+                            
+                            <div class="tab-content" id="favorites-medications-tab">
+                                <ul class="medication-list" id="favorites-medications-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 智能用药顾问模块 -->
+                    <div class="module" id="advisor-module">
+                        <div class="section">
+                            <div class="section-title">
+                                <i class="fas fa-user-md"></i>
+                                智能用药顾问
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>症状描述</label>
+                                <textarea id="symptoms-input" placeholder="请详细描述您的症状，如：头痛、发烧、咳嗽等"></textarea>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>选择家庭成员</label>
+                                <select id="member-select"></select>
+                            </div>
+                            
+                            <button class="btn btn-secondary btn-block" id="analyze-btn">
+                                <i class="fas fa-search"></i> 智能分析
+                            </button>
+                            
+                            <div class="analysis-results" id="analysis-results" style="margin-top: 20px; display: none;">
+                                <div class="section-title">
+                                    <i class="fas fa-diagnoses"></i>
+                                    分析结果
+                                </div>
+                                
+                                <div class="diagnosis-section">
+                                    <h3>病症分析</h3>
+                                    <div class="diagnosis-content" id="diagnosis-content"></div>
+                                </div>
+                                
+                                <div class="recommendation-section">
+                                    <h3>推荐药品</h3>
+                                    <div class="recommendation-content">
+                                        <ul id="recommendations-list"></ul>
+                                    </div>
+                                    
+                                    <div class="inventory-check" id="inventory-check">
+                                        <h4>药库匹配情况</h4>
+                                        <ul id="inventory-list"></ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="warning-message" id="warning-message" style="margin-top: 10px; color: var(--danger); display: none;">
+                                    <i class="fas fa-exclamation-circle"></i> 注意：请遵循药品说明书，避免药物相互作用
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 用药提醒模块 -->
+                    <div class="module" id="reminders-module">
+                        <div class="section">
+                            <div class="section-title">
+                                <i class="fas fa-bell"></i>
+                                用药提醒
+                            </div>
+                            
+                            <div class="reminder-controls">
+                                <button class="btn" id="add-reminder-btn">
+                                    <i class="fas fa-plus"></i> 添加提醒
+                                </button>
+                                <button class="btn btn-secondary" id="snooze-all-btn">
+                                    <i class="fas fa-clock"></i> 稍后提醒全部
+                                </button>
+                            </div>
+                            
+                            <div class="tabs">
+                                <div class="tab active" data-tab="today-reminders">今日提醒</div>
+                                <div class="tab" data-tab="upcoming-reminders">即将到来</div>
+                                <div class="tab" data-tab="reminder-history">提醒历史</div>
+                            </div>
+                            
+                            <div class="tab-content active" id="today-reminders-tab">
+                                <ul class="alert-list" id="today-alerts-list"></ul>
+                            </div>
+                            
+                            <div class="tab-content" id="upcoming-reminders-tab">
+                                <ul class="alert-list" id="upcoming-alerts-list"></ul>
+                            </div>
+                            
+                            <div class="tab-content" id="reminder-history-tab">
+                                <ul class="alert-list" id="history-alerts-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 家庭成员模块 -->
+                    <div class="module" id="family-module">
+                        <div class="section">
+                            <div class="section-title">
+                                <i class="fas fa-users"></i>
+                                家庭成员
+                            </div>
+                            
+                            <div id="family-members-list"></div>
+                            
+                            <button class="btn btn-block" id="add-member-btn" style="margin-top: 15px;">
+                                <i class="fas fa-user-plus"></i> 添加家庭成员
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 健康档案模块 -->
+                    <div class="module" id="health-records-module">
+                        <div class="section">
+                            <div class="section-title">
+                                <i class="fas fa-file-medical"></i>
+                                健康档案
+                            </div>
+                            
+                            <div class="health-actions" style="margin-bottom: 20px; display: flex; gap: 10px;">
+                                <button class="btn" onclick="handlers.showAddHealthRecordModal('vital')">
+                                    <i class="fas fa-plus"></i> 添加生命体征
+                                </button>
+                                <button class="btn btn-secondary" onclick="handlers.showAddHealthRecordModal('medical')">
+                                    <i class="fas fa-plus"></i> 添加就诊记录
+                                </button>
+                            </div>
+                            
+                            <div class="tabs">
+                                <div class="tab active" data-tab="health-overview">健康概览</div>
+                                <div class="tab" data-tab="medical-history">就诊记录</div>
+                                <div class="tab" data-tab="vital-signs">生命体征</div>
+                                <div class="tab" data-tab="health-reports">健康报告</div>
+                            </div>
+                            
+                            <div class="tab-content active" id="health-overview-tab">
+                                <div class="health-stats">
+                                    <div class="health-stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-heartbeat"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">72</div>
+                                            <div class="stat-label">平均心率(bpm)</div>
+                                        </div>
+                                    </div>
+                                    <div class="health-stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-weight"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">65.5</div>
+                                            <div class="stat-label">体重(kg)</div>
+                                        </div>
+                                    </div>
+                                    <div class="health-stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-temperature-high"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">36.6</div>
+                                            <div class="stat-label">体温(℃)</div>
+                                        </div>
+                                    </div>
+                                    <div class="health-stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-tint"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">120/80</div>
+                                            <div class="stat-label">血压(mmHg)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="health-timeline">
+                                    <h3>近期健康事件</h3>
+                                    <div id="health-timeline-list"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-content" id="medical-history-tab">
+                                <div id="medical-records-list"></div>
+                            </div>
+                            
+                            <div class="tab-content" id="vital-signs-tab">
+                                <div class="vital-signs-chart">
+                                    <canvas id="vital-signs-canvas" width="400" height="200"></canvas>
+                                </div>
+                                <div id="vital-records-list" style="margin-top: 20px;"></div>
+                            </div>
+                            
+                            <div class="tab-content" id="health-reports-tab">
+                                <div id="health-reports-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 快速添加药品模块 -->
+                    <div class="module" id="quick-add-module">
+                        <div class="section">
+                            <div class="section-title">
+                                <i class="fas fa-plus-circle"></i>
+                                快速添加药品
+                            </div>
+                            
+                            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <button class="btn" id="camera-btn" style="flex: 1;">
+                                    <i class="fas fa-camera"></i> 拍照识药
+                                </button>
+                                <button class="btn" id="scan-btn" style="flex: 1;">
+                                    <i class="fas fa-barcode"></i> 扫码录入
+                                </button>
+                            </div>
+                            
+                            <button class="btn btn-secondary btn-block" id="manual-add-btn">
+                                <i class="fas fa-keyboard"></i> 手动添加药品
+                            </button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+        
+        <!-- 添加药品模态框 -->
+        <div class="modal" id="add-medication-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">添加新药品</div>
+                    <button class="close-btn" id="close-med-modal">&times;</button>
+                </div>
+                <div class="input-group">
+                    <label>药品名称</label>
+                    <input id="med-name" type="text" placeholder="输入药品名称">
+                </div>
+                <div class="input-group">
+                    <label>有效期至</label>
+                    <input id="med-expiry" type="date">
+                </div>
+                <div class="input-group">
+                    <label>药品类型</label>
+                    <select id="med-type">
+                        <option value="tablet">片剂</option>
+                        <option value="capsule">胶囊</option>
+                        <option value="liquid">液体</option>
+                        <option value="injection">注射剂</option>
+                        <option value="topical">外用药</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>用法用量</label>
+                    <input id="med-dosage" type="text" placeholder="例如：一次1片，一日3次">
+                </div>
+                <div class="input-group">
+                    <label>适用症状</label>
+                    <input id="med-symptoms" type="text" placeholder="例如：感冒、发烧">
+                </div>
+                <button class="btn btn-block" id="confirm-add-med">添加药品</button>
+            </div>
+        </div>
+        
+        <!-- 添加家庭成员模态框 -->
+        <div class="modal" id="add-member-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">添加家庭成员</div>
+                    <button class="close-btn" id="close-member-modal">&times;</button>
+                </div>
+                <div class="input-group">
+                    <label>姓名</label>
+                    <input id="member-name" type="text" placeholder="输入成员姓名">
+                </div>
+                <div class="input-group">
+                    <label>年龄</label>
+                    <input id="member-age" type="number" placeholder="输入年龄">
+                </div>
+                <div class="input-group">
+                    <label>健康状况/慢性病</label>
+                    <input id="member-conditions" type="text" placeholder="例如：高血压、糖尿病">
+                </div>
+                <div class="input-group">
+                    <label>过敏史</label>
+                    <input id="member-allergies" type="text" placeholder="例如：青霉素、海鲜">
+                </div>
+                <button class="btn btn-block" id="confirm-add-member">添加成员</button>
+            </div>
+        </div>
+        
+        <!-- 拍照识药模态框 -->
+        <div class="modal" id="camera-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">拍照识药</div>
+                    <button class="close-btn" id="close-camera-modal">&times;</button>
+                </div>
+                <div class="camera-container">
+                    <video id="camera-video" autoplay playsinline style="width: 100%; border-radius: 8px;"></video>
+                    <canvas id="camera-canvas" style="display: none;"></canvas>
+                    <div class="camera-controls">
+                        <button class="btn" id="capture-btn">
+                            <i class="fas fa-camera"></i> 拍照识别
+                        </button>
+                        <button class="btn btn-secondary" id="switch-camera-btn">
+                            <i class="fas fa-sync"></i> 切换摄像头
+                        </button>
+                    </div>
+                </div>
+                <div id="camera-result" style="margin-top: 15px; display: none;">
+                    <h4>识别结果</h4>
+                    <div id="recognition-result"></div>
+                    <button class="btn btn-block" id="confirm-recognition">确认添加</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 添加用药提醒模态框 -->
+        <div class="modal" id="add-reminder-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">添加用药提醒</div>
+                    <button class="close-btn" id="close-reminder-modal">&times;</button>
+                </div>
+                <div class="input-group">
+                    <label>选择药品</label>
+                    <select id="reminder-medication">
+                        <option value="">请选择药品</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>选择家庭成员</label>
+                    <select id="reminder-member">
+                        <option value="">请选择成员</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>提醒时间</label>
+                    <input id="reminder-time" type="time">
+                </div>
+                <div class="input-group">
+                    <label>重复周期</label>
+                    <select id="reminder-repeat">
+                        <option value="once">仅一次</option>
+                        <option value="daily">每天</option>
+                        <option value="weekly">每周</option>
+                        <option value="monthly">每月</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>用药剂量</label>
+                    <input id="reminder-dosage" type="text" placeholder="例如：1片">
+                </div>
+                <div class="input-group">
+                    <label>备注</label>
+                    <textarea id="reminder-notes" placeholder="补充说明"></textarea>
+                </div>
+                <button class="btn btn-block" id="confirm-add-reminder">添加提醒</button>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="container">
+                <p>云瞳识药 - 家庭药品全域数据智能管理与用药顾问</p>
+                <p>© 2025 云瞳识药 版权所有 | 数据来源：国家药监局药品数据库</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
